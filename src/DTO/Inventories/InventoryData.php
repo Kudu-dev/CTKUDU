@@ -38,8 +38,8 @@ final readonly class InventoryData
     {
         return new self(
             location_number: $store_number,
-            request_date: Carbon::createFromFormat('m/d/Y', str_replace(' ', '', $target_date))->toDateString(),
-            inventory_date: Carbon::createFromFormat('m/d/Y', $data['inventoryDate'])->toDateString(),
+            request_date: Carbon::createFromFormat('d-M-y', trim($target_date))->toDateString(),
+            inventory_date: Carbon::createFromFormat('m/d/Y', trim($data['inventoryDate']))->toDateString(),
             user_id: $data['userId'],
             storage_code: $data['storageCode'],
             product_number: $data['productNumber'],

@@ -73,8 +73,10 @@ class InventoryEndpoint
     private function validateInputs($target_date, $store_code): void
     {
         // target date should be formatted as 07/31/2026 which mean month/day/year
-        if (!preg_match('/^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/', $target_date)) {
-            throw new InvalidArgumentException('Invalid target date format. Expected format: MM/DD/YYYY as string.');
+        if (!preg_match('/^(0[1-9]|[12][0-9]|3[01])-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-\d{2}$/', $target_date)) {
+            throw new InvalidArgumentException(
+                'Invalid target date format. Expected format: DD-MMM-YY (e.g. 31-Jul-26).'
+            );
         }
 
         // store code should be a string
